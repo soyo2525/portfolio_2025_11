@@ -1,0 +1,169 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+
+
+<title>PORTFOLIO_WORKS_ALL</title>
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+
+<!-- ビューポート -->
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- グーグルフォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<!--jQuery本体-->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!--ready関数-->
+   <!-- ============ ハンバーガー_ドロワー ============  -->
+ <script>
+$(function(){
+  $(".burger_btn").on("click", function(){
+    $(this).toggleClass("active"); // バツ / ハンバーガー 切替
+    $(".drawer_menu").slideToggle(300); // 下へドロワー
+  });
+});
+
+// 画面幅が変わったら、PC幅になった瞬間にドロワーを畳む
+  function closeDrawerOnDesktop(){
+    if (window.innerWidth > 800){
+      $(".drawer_menu").hide();          // ドロワーを閉じる
+      $(".burger_btn").removeClass("active"); // × → 三本線に戻す
+    }
+  }
+  $(window).on("resize", closeDrawerOnDesktop);
+  closeDrawerOnDesktop(); // 初回も実行
+  
+
+</script>
+
+</head>
+
+<body>
+
+    <!-- 固定ヘッダー -->
+<header class="header">
+    <div class="logo">
+        <a href="../index.html">SOYO</a>
+    </div>
+
+<!-- ハンバーガーヘッダー ＝＝＝＝-->
+<button class="burger_btn"><span></span><span></span><span></span></button>
+
+    <!-- PC用 パンくず -->
+    <div class="header_pankuzu">
+    <a href="../index.html">HOME</a>&nbsp;/&nbsp;<a href="../about_/index.html">ABOUT</a>&nbsp;/&nbsp;<a href="../works_all/index.html" class="works_btn">WORKS</a>
+    </div>
+
+    <!-- ドロワーヘッダー ＝＝＝＝-->
+<nav class="drawer_menu">
+  <a href="../index.html">HOME</a>
+  <a href="../about_/index.html">ABOUT</a>
+  <a href="../works_all/index.html" class="works_btn">WORKS</a>
+</nav>
+
+
+</header>
+
+
+    <main>
+
+ <main class="works_kasou_syousai">
+        <!-- ワークス＿下層＿リング詳細＿ -->
+
+        <!-- 大見出し＿メニューALL====-->
+        <div class="kasou_syousai_ring_oya">
+            
+            <div class="kasou_works_ring_ko">
+                <div class="kasou_syousai_ring_">
+                    <h1 class="kasou_works_syousai_midasi">WORKS</h1>
+                </div>
+
+                <div class="kasou_syousai_ring_btn_ko">
+                  <!-- ここ変更 -->
+                    <a href="../works_all/index.html">
+                      <p class="kasou_syousai_ring_btn_all_all">/&nbsp;ALL&nbsp;/</p> 
+                    </a>
+                    <!-- <p>/</p> -->
+                    <!-- ここ変更 -->
+                    <!-- <p class="kasou_syousai_ring_btn_product_all">WEB&nbsp;PRODUCT</p>
+                    <p>/</p>
+                    <p class="kasou_syousai_ring_btn_graphicdesing"> GRAPHIC&nbsp;DESIGN</p> -->
+                </div>
+            </div>
+
+           
+
+
+<!-- ワークス＿トップページ -->
+        <div class="top_works">
+            
+            <div class="top_warks_nakami">
+
+            <a href="../works_ring_/index.html">
+            <div class="top_works_ring">
+                <div class="mok_img_box">
+                <img src="../img/works_ring_w1050xh750.png" alt="リングサイト写真">
+                </div>
+
+                <p class="top_works_bunrui">WEB&nbsp;SITE</p>
+                <p class="top_works_namae">リングサイト</p>
+            </div>
+            </a>
+
+            <a href="../works_neonbar_/index.html">
+            <div class="top_works_neonbar">
+                <div class="mok_img_box">
+                <img src="../img/works_neonbar_w1050xh750.png" alt="ネオンBARリーフレット写真">
+                </div>
+                <p class="top_works_bunrui">GRAPHIC&nbsp;DESIGN</p>
+                <p class="top_works_namae">カクテルBAR リーフレット</p>
+            </div>
+            </a>
+
+            <a href="../works_portfolio_/index.html">
+            <div class="top_works_portfolio">
+                <div class="mok_img_box">
+                <img src="../img/works_portfolio_w1050xh750.png" alt="ポートフォリオサイト写真">
+                </div>
+                
+                <p class="top_works_bunrui">WEB&nbsp;SITE</p>
+                <p class="top_works_namae">ポートフォリオサイト</p>
+            </div>
+            </a>
+
+            </div>
+            <!-- ボタン -->
+            <!-- <div class="top_works_btn">MORE</div> -->
+        </div>
+
+    </main>
+
+</body>
+
+
+<body>
+
+    
+
+   
+       
+
+
+    </main>
+
+    <footer class="footer">
+        <p>🄫2025.ARAISOYO</p>
+    </footer>
+
+
+</body>
+
+</html>

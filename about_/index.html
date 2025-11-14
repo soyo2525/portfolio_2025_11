@@ -1,0 +1,172 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PORTFOLIO_ABOUT</title>
+<link href="../css/style.css" rel="stylesheet">
+<link href="../css/reset.css" rel="stylesheet">
+
+<!-- ビューポート -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- グーグルフォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<!--jQuery本体-->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!--ready関数-->
+<script>
+$(function(){
+
+   
+    
+});
+</script>
+
+<!-- ============ ハンバーガー_ドロワー ============  -->
+ <script>
+$(function(){
+  $(".burger_btn").on("click", function(){
+    $(this).toggleClass("active"); // バツ / ハンバーガー 切替
+    $(".drawer_menu").slideToggle(300); // 下へドロワー
+  });
+});
+
+// 画面幅が変わったら、PC幅になった瞬間にドロワーを畳む
+  function closeDrawerOnDesktop(){
+    if (window.innerWidth > 800){
+      $(".drawer_menu").hide();          // ドロワーを閉じる
+      $(".burger_btn").removeClass("active"); // × → 三本線に戻す
+    }
+  }
+  $(window).on("resize", closeDrawerOnDesktop);
+  closeDrawerOnDesktop(); // 初回チェック
+  
+
+</script>
+
+</head>
+
+<body>
+<!-- 固定ヘッダー -->
+<header class="header">
+    <div class="logo">
+        <a href="../index.html">SOYO</a>
+    </div>
+
+<!-- ハンバーガーヘッダー ＝＝＝＝-->
+<button class="burger_btn"><span></span><span></span><span></span></button>
+
+    <!-- PC用 パンくず -->
+    <div class="header_pankuzu">
+    <a href="../index.html">HOME</a>&nbsp;/&nbsp;<a href="index.html">ABOUT</a>&nbsp;/&nbsp;<a href="../works_all/index.html" class="works_btn">WORKS</a>
+    </div>
+
+<!-- ドロワーヘッダー ＝＝＝＝-->
+<nav class="drawer_menu">
+  <a href="../index.html">HOME</a>
+  <a href="../about_/index.html">ABOUT</a>
+  <a href="../works_all/index.html" class="works_btn">WORKS</a>
+</nav>
+
+
+
+</header>
+
+    
+
+    <main class="about_kasou">
+        <!-- アバウト＿下層 -->
+
+        <!-- 顔写真＿名前 -->
+        <div class="kasou_about">
+            <h1 class="kasou_about_midasi">ABOUT</h1>
+         <div class="kasou_about_oya">
+            <div class="kasou_face">
+                <img src="../img/face_w2000xh2000.png" alt="顔写真">
+                    <div class="kasou_about_neme">
+                    <p >ARAI SOYO</p>
+                    </div>
+            </div>
+            <!-- 顔写真＿名前 -->
+
+            <!-- スキル＿学校＿資格＿趣味＿強み ＝＝＝-->
+            <div class="kasou_about_nakami_oya">
+
+                <!-- スキル＿学校＿資格＿趣味＿ ＝＝＝-->
+                 <div class="kasou_about_kodomo">
+
+                    <div class="kasou_about_skills">
+                        <p class="kasou_skills">SKILLS</p>
+                        <p class="kasou_skills_bun">Illustrator&nbsp;/&nbsp;Photoshop&nbsp;/HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;jQuery&nbsp;/
+                            <br>Figma&nbsp;/&nbsp;Github&nbsp;/&nbsp;Visual&nbsp;Studio&nbsp;Code/</p>
+                    </div>
+                    <span class="space"></span>
+                    <div class="kasou_about_university">
+                        <p class="kasou_university">UNIVERSITY</p>
+                        <p class="kasou_university_bun">多摩美術大学美術学部絵画学科油画専攻</p>
+
+                    </div>
+                    <span class="space"></span>
+                    <div class="kasou_about_qualifications">
+                        <p class="kasou_qualifications">QUALIFICATIONS</p>
+                        <p class="kasou_university_bun">中学校・高等学校経論一種免許（美術）<br>
+                                                            放課後児童支援員認定資格<br>
+                                                            食品衛生責任者<br>
+                                                            普通自動車第一種免許（AT）</p>
+                    </div>
+                    <span class="space"></span>
+                    <div class="kasou_about_hobbies">
+                         <p class="kasou_hobbies">HOBBIES</p>
+                        <p class="kasou_hobbies_bun">忌野清志郎<br>
+                                                    ホラー映画鑑賞<br>
+                                                    キムチ作り
+                                                    </p>
+
+                    </div>
+
+                 </div>
+                <!-- スキル＿学校＿資格＿趣味＿ -->
+
+                  <!-- 強み＝＝＝ -->
+                <div class="kasou_about_tuyomi">
+                    <p class="kasou_strong_points">STRONG&nbsp;POINTS</p>
+                    <p class="kasou_strong_points_bun">私は、依頼いただいたものの“見せ方” を工夫し<br>
+                                                        良さを最大限に生かすことを心がけています<span class="space"></span>
+
+                                                        そのために、対話を通じて目的を言語化し<br>
+                                                        デザインの方向性を明確にしながら<br>
+                                                        制作を進めてきました<span class="space"></span>
+
+                                                        ユーモアを持ちながら前向きに挑戦し<br>
+                                                        より良いものを生み出すデザイナーを目指しています</p>
+                </div>
+                <!-- 強み＝＝＝ -->
+                
+            </div> 
+            <!-- スキル＿学校＿資格＿趣味＿強み -->
+
+         </div>
+
+                <!-- ボタン -->
+            <div class="kasou_about_btn"><a href="../index.html"><p>BACK</p></a></div>
+
+        </div>
+
+       
+
+
+    </main>
+
+    <footer class="footer">
+        <p>🄫2025.ARAISOYO</p>
+    </footer>
+
+
+</body>
+
+</html>

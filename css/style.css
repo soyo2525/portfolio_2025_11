@@ -1,0 +1,1533 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* pc版トップページ */
+
+/* ================ ヘッター＿pc版トップページ =============----*/
+header{
+    font-family: "Barlow Semi Condensed", sans-serif;
+     font-weight: 900;
+     font-style: normal;
+     font-size: clamp(20px, 6vw, 60px);
+      color: #1E1E1E;
+}
+
+.header{
+  display:flex;
+  align-items:center;             /* ←縦中央 */
+  justify-content:space-between;
+  width:100%;
+  height:70px;                    /* ←max-heightは使わない */
+  position:sticky;
+  top:0;
+  z-index:9999;
+  background:#fff;
+  box-sizing:border-box;
+  padding:0 clamp(20px, 3vw, 50px); /* ←左右の共通余白をここで管理 */
+
+  
+}
+
+
+/* header.header{ outline: 2px solid magenta; }
+.burger_btn{ outline: 2px dashed dodgerblue; } */
+
+
+
+  .logo{
+     /* border: 5px solid #ce6625; */
+     /* font-family: "Barlow Semi Condensed", sans-serif;
+     font-weight: 900;
+     font-style: normal;
+     font-size: 45px; */
+
+     margin-left: 0;
+     display: flex;
+     align-items: center;     /* ←上下まんなか */
+  }
+
+  header .logo a{
+    color: #1E1E1E;          /* ←黒にする */
+     text-decoration: none;   /* 下線を消す */
+  }
+
+/* ボタン系薄くなる系 */
+  .header_pankuzu a{
+  transition: opacity 0.3s ease;
+}
+
+.header_pankuzu a:hover{
+  opacity: 0.6;
+}
+
+
+.drawer_menu a{
+  transition: opacity 0.3s ease;
+}
+
+.drawer_menu a:hover{
+  opacity: 0.6;
+}
+
+.top_about_btn a{
+  transition: opacity 0.3s ease;
+}
+
+.top_about_btn a:hover{
+   opacity: 0.6;
+}
+
+
+.top_warks_nakami a{
+  transition: opacity 0.3s ease;
+}
+
+.top_warks_nakami a:hover{
+   opacity: 0.6;
+}
+
+  
+
+  /* パンくずの基本デザイン */
+.header_pankuzu{
+  /* border: 5px solid #acce25;  */
+  /* margin-right: clamp(20px, 4vw, 100px); */
+  display: flex;
+  align-items: center;     /* ←上下まんなか */
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width: 0;    /* ←これ */
+}
+
+.header_pankuzu a {
+  color: #1E1E1E;          /* ←黒にする */
+  text-decoration: none;   /* 下線を消す */
+}
+
+.header_pankuzu a.works_btn {
+    /* border: 5px solid #ce9e25;  */
+    color: #D64E29;
+} 
+
+
+/* PCの時はボタン非表示・ドロワー非表示 ＝＝＝＝＝＝*/
+.burger_btn{ 
+  display:none;          /* PCの時は非表示 */
+  width:30px;
+  height:24px;
+  /* position:relative; */
+  border:none;
+  background:transparent;
+  cursor:pointer;
+
+position:absolute;
+  right:clamp(20px, 4vw, 100px);  /* 右から50pxくらい余裕を出す */
+  top:50%;
+  transform:translateY(-50%); /* ←ロゴと縦の中心揃う */
+
+
+
+  
+
+  
+}
+
+
+
+
+/* PC幅(801px以上)では、ドロワーを強制的に消しておく保険 */
+@media (min-width: 801px){
+  .drawer_menu{ display: none !important; }
+  .burger_btn{ display: none !important; } /* ←PCでハンバーガーも消す */
+  .header_pankuzu{ display: flex !important; } /* ←PCはパンくずを出す */
+}
+
+
+
+/* 三本線 */
+.burger_btn span{
+  position:absolute;
+  left:0;
+  width:100%;
+  height:3px;
+  background:#000;        /* 黒 */
+  transition:0.3s;
+}
+.burger_btn span:nth-child(1){ top:0; }
+.burger_btn span:nth-child(2){ top:10px; }
+.burger_btn span:nth-child(3){ top:20px; }
+
+/* バツ状態のアニメ */
+.burger_btn.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:10px;
+}
+.burger_btn.active span:nth-child(2){
+  opacity:0;
+}
+.burger_btn.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:10px;
+}
+
+/* ドロワー ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝*/
+.drawer_menu{
+  display:none;
+  position:absolute;   /* ←重要：ヘッダーの中で絶対位置 */
+  top:100%; /* ←これにする。headerの真下＝隙間なし */
+  right:0;  /* ←右側で完結 */
+  width:clamp(30%, 4vw, 100px); /* ←右半分だけで出す感じ。数値はお好みで調整して良い */
+  background:#fff;
+  z-index:9998;
+
+  max-width: 100vw;              /* 画面外に出ない保険 */
+  box-sizing: border-box;
+
+  
+}
+.drawer_menu a{
+  display:block;
+  padding:14px 20px;
+  text-decoration:none;   /* 下線消す */
+  color:#000;             /* 黒 */
+  border-bottom:1px solid #ddd;
+
+  text-align:left; /* ←これで左寄せ */
+}
+
+.drawer_menu a.works_btn{
+  color:#D64E29; /* ← オレンジ */
+}
+
+/* 800px以下だけ有効化 */
+@media(max-width:800px){
+  .burger_btn{ display:block; }
+  .header_pankuzu{ display:none; }
+}
+
+
+
+
+
+
+
+
+
+/* ｍｖ＿pc版トップページ */
+.mv {
+    /* border: 5px solid #c6c61e; */
+  position: relative;  /* 子要素（img）を重ねるための基準 */
+  width: 100%;
+  height: 700px;       /* 好きな高さに調整してOK */
+  overflow: hidden;    /* 枠からはみ出た部分を隠す */
+}
+
+/* スライドの画像たち */
+.mv img {
+    /* border: 5px solid #c61e1e; */
+  position: absolute;  /* 全部重ねて配置する */
+  width: 100%;         /* 横幅いっぱい */
+  height: 100%;        /* 高さも親に合わせる */
+  object-fit: cover;   /* 画像を切り取ってちょうどよく表示 */
+  display: none;       /* 最初は全部非表示にしておく（jQueryで最初の1枚だけ表示） */
+
+}
+
+/* w８００で変わる */
+
+/* 800px以下なら「全体が見える」表示に切り替え */
+@media (max-width: 800px) {
+
+  /* 親の高さは“比率”で作る → 画像全体が入る箱を用意 */
+  .mv {
+    height: auto;           /* 固定高さを解除 */
+    aspect-ratio: 5 / 2;    /* ★画像の比率に合わせる（例：2000×800なら 5/2） */
+    /* 画像比率が不明なら 16/9 や 21/9 に一旦して、後で合う値に調整でもOK */
+  }
+
+  /* 画像は箱に「収まる」ように（切らない） */
+  .mv img {
+    object-fit: contain;    /* ←トリミングせず“全体表示” */
+    background: #0000;      /* 透過（上下左右に余白が出ても違和感が出にくい） */
+  }
+
+  /* MV上のテキストがある場合の保険（任意）
+     テキストも縮み、はみ出さないようにする */
+  .mv .mv-copy,
+  .mv .mv-title {
+    font-size: clamp(18px, 5vw, 40px);
+    line-height: 1.2;
+    z-index: 2;             /* 画像より上に */
+  }
+}
+
+
+
+
+/* アバウト＿pc版トップページ */
+.top_about{
+     /* border: 5px solid #2f1ec6; */
+     background-color: #D64E29;
+
+     padding-top: 3%;
+     padding-bottom: 10%;
+
+   
+
+     /* display: flex;
+     flex-direction: column;
+     justify-content: flex-end; */
+}
+
+.top_about .top_about_midasi {
+   /* border: 5px solid #1d175c;  */
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: 96px;
+   color: #1E1E1E;
+
+    margin-left: clamp(20px, 5vw, 80px);
+    margin-top: 80px;
+}
+
+.top_about_oya{
+    /* border: 5px solid #1ec699;  */
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 50px;
+}
+
+.top_face img{
+      /* border: 5px solid #1ec621;  */
+    width: 344px;
+    height: 344px;
+
+    margin-left: 50px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.top_about_nakami{
+   /* border: 5px solid #c61ec6; */
+   margin-right: 50px; 
+   
+}
+
+.top_about_nakami h2{
+    text-align: right;   /* ←これだけで右寄せ！ */
+}
+
+.top_about_nakami p{
+    text-align: right;   /* ←これだけで右寄せ！ */
+}
+
+.top_about_namae_yuyomi{
+    /* border: 5px solid #3ac61e;   */
+   margin-bottom: 240px;
+}
+
+.top_about .top_about_nakami .top_about_namae_yuyomi h2{
+    font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(25px, 10vw, 64px);
+   color: #ffffff;
+}
+
+.top_about .top_about_nakami .top_about_namae_yuyomi .top_strong_points{
+    font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(12px, 5vw, 40px); 
+   color: #1E1E1E;
+}
+
+.top_about .top_about_nakami .top_about_namae_yuyomi .top_strong_points_bun{
+   font-family: "Noto Sans JP", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(12px, 5vw, 40px); 
+   color: #ffffff; 
+}
+
+/* .top_about_skills{ */
+    /* border: 3px solid #ce1010; */
+
+
+.top_about_skills .top_skills{
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(12px, 5vw, 40px); 
+   color: #1E1E1E; 
+}
+
+.top_about_skills .top_skills_bun{
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(12px, 4vw, 40px);
+   color: #ffffff;  
+}
+
+.top_about_btn{
+   background-color: #ffffff;
+   border: 3px solid #1E1E1E;
+   width: 175px;
+   height: 50px;
+
+   display: flex;              /* ←ボタンの中を“並べられる箱”にする */
+  align-items: center;        /* ←上下まんなか */
+  justify-content: center;    /* ←左右まんなか */
+
+  margin: auto;   
+  
+}
+
+.top_about_btn p {
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: 36px;
+   color: #1E1E1E;  
+
+  
+}
+
+.top_about_btn a {
+   color: #1E1E1E;          /* ←黒にする */
+  text-decoration: none;   /* 下線を消す */
+
+  
+}
+
+
+/* w８００で変形 */
+
+/* 800px以下になったら、ABOUT の中身を縦並び＆中央寄せにする */
+@media (max-width: 800px) {
+
+  /* 1) 画像と文章を上下に並べる（画像 → 文章の順） */
+  .top_about_oya{
+    flex-direction: column;   /* 横並び → 縦並び */
+    align-items: center;       /* 中身を中央に寄せる */
+    gap: 16px;                 /* すきま少し */
+  }
+
+  /* 2) ABOUT の文章側（右カラム）を中央寄せにする */
+  .top_about_nakami{
+    margin-right: 0;                           /* 右の固定余白を解除 */
+    width: 100%;                               /* 幅いっぱいにして */
+    padding: 0 clamp(20px, 5vw, 40px);         /* 左右に少し内側余白 */
+  }
+
+  /* 3) テキストの配置を中央に（上書き） */
+  .top_about_nakami h2,
+  .top_about_nakami p{
+    text-align: center;            /* 右寄せ指定を上書きして中央に */
+  }
+
+  /* 4) 顔写真は中央に */
+  .top_face img{
+    margin: 0 auto;                /* 中央寄せ */
+    width: clamp(160px, 40vw, 344px);  /* 画面に応じて縮む（お好みで） */
+    height: auto;                   /* 比率キープ */
+  }
+
+  /* 5) ボタンも中央に */
+  .top_about_btn{
+    margin: 24px auto 0;           /* 上だけ24px、左右は自動で中央 */
+  }
+
+  /* 6) 大見出し(ABOUT)も中央にしたい場合はON（任意） */
+  /* いまのまま左寄せが良ければ以下は消してOK */
+  .top_about .top_about_midasi{
+    margin-left: 0;                 /* 左の固定を解除 */
+    text-align: center;             /* 中央寄せ */
+  }
+
+
+   /* ① 大きすぎる下マージンを小さくする */
+  .top_about_namae_yuyomi{
+    margin-bottom: 0px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ワークス＿pc版トップページ */
+
+.top_works{
+   /* border: 5px solid #e32222; */
+   margin-bottom: 100px;
+   
+   
+}
+
+.top_works a{
+   color: #1E1E1E;          /* ←黒にする */
+     text-decoration: none;   /* 下線を消す */
+}
+
+.top_warks_nakami{
+   /* border: 5px solid #461ad6; */
+   display: flex;
+   justify-content: space-between;
+   gap: 10px;                /* カードの間にすこし余白 */
+  flex-wrap: wrap;          /* 画面がせまくなったら自動で折り返す */
+  padding-top: 2.09%;
+   
+}
+
+/* 子（<a>）：等幅にする・はみ出し防止 */
+.top_warks_nakami > a{
+  flex: 1;            /* 3つを同じ幅にする */
+  min-width: 0;       /* テキストが長くても押し広げない */
+  display: block;     /* カード全体をクリックできるように */
+}
+
+.top_works .top_works_midasi {
+   /* border: 5px solid #1d175c;  */
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: 96px;
+   color: #D64E29;
+
+    margin-left: clamp(20px, 5vw, 80px);
+
+    margin-top: 80px;
+    margin-bottom: 3%;
+}
+
+/* .top_works_portfolio{ */
+   /* border: 5px solid #258115; */
+   /* margin-left: 2%; */
+   
+
+
+/* .top_works_neonbar{ */
+    /* border: 5px solid #258115; */
+   /* margin-right: 2%; */
+
+
+.mok_img_box{
+   /* border: 5px solid #bdb21a; */
+   width: 100%;
+   /* height: 250px; */
+   /* aspect-ratio: 7/5; */
+   
+   
+}
+
+/* 画像：インライン隙間を消して枠にフィット */
+.mok_img_box img{
+  display: block;      /* ←これで下1〜2pxの隙間が消える */
+  width: 100%;
+  height: auto;
+  display: block;    /* 下に出る1pxのすきまを消す */
+}
+
+.top_works_portfolio img{
+   /* border: 5px solid #12c8c5; */
+   /* width: 100%;
+   height: 100%;
+   object-fit: contain; */
+   background-color: #D64E29;
+}
+
+.top_works_ring img{
+   /* border: 5px solid #12c8c5; */
+   /* width: 100%;
+   height: 100%;
+   object-fit: contain; */
+   background-color: #1E3038;
+}
+
+.top_works_neonbar img{
+   /* border: 5px solid #12c8c5; */
+   /* width: 100%;
+   height: 100%;
+   object-fit: contain; */
+   background-color: #BEBEBD;
+}
+
+.top_works_bunrui{
+   /* border: 3px solid #2aa41f; */
+   font-family: "Barlow Semi Condensed", sans-serif;
+     font-weight: 900;
+     font-style: normal;
+     font-size: 24px;
+     color: #AEAEAE; 
+     
+     overflow-wrap: anywhere;
+  word-break: normal;
+
+}
+
+.top_works_namae{
+   font-family: "Noto Sans JP", sans-serif;
+     font-weight: 900;
+     font-style: normal;
+     font-size: 24px;
+
+     overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+
+/* w８００で変わる */
+/* 800px以下でWORKSを縦並び＆中央寄せにする */
+@media (max-width: 800px) {
+
+  /* 大見出しWORKSを中央寄せに */
+  .top_works .top_works_midasi {
+    margin-left: 0;          /* 左の固定を解除 */
+    text-align: center;      /* 文字を中央寄せ */
+    margin-bottom: 40px;     /* 下に少し余白を足す */
+  }
+
+  /* カードの並びを縦に切り替える */
+  .top_warks_nakami {
+    flex-direction: column;  /* 横→縦に変更 */
+    align-items: center;     /* 横方向の中央揃え */
+    gap: 32px;               /* 各カードの間に余白 */
+  }
+
+  /* 各カード（aタグ）のサイズを調整 */
+  .top_warks_nakami > a {
+    width: 90%;              /* 画面幅の9割を使う */
+    max-width: 400px;        /* 広くなりすぎないよう制限 */
+  }
+
+  /* 画像の下に少し余白を足す（テキストがくっつかないように） */
+  .mok_img_box {
+    margin-bottom: 12px;
+  }
+
+  /* カード内の文字を中央寄せに */
+  .top_works_bunrui,
+  .top_works_namae {
+    text-align: center;
+  }
+}
+
+
+
+/* フッター＿pc版トップページ */
+
+.footer {
+    /* border: 5px solid #50954c; */
+    display: flex;
+    width: 100%;
+    max-height:70px;
+
+    justify-content: flex-end;
+
+    padding-top: 1%;
+    padding-bottom: 1%;
+    padding-right: 1%;
+
+    background-color: #1E1E1E;
+}
+
+.footer p{
+   
+   display: flex;
+   justify-content: flex-end;
+
+   font-family: "Barlow Semi Condensed", sans-serif;
+     font-weight: 900;
+     font-style: normal;
+   
+   color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*下層＿アバウト＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+/* ※ヘッターフッターはトップページと共通 */
+/* ※タグは違うが、顔写真トップページと内容共通 */
+/* ※タグは違うが、ボタンはトップページと共通 */
+
+.about_kasou{
+  background-color: #D64E29;
+
+  /* max-width: 1200px;
+  width: 100%;
+  margin: 0 auto; */
+}
+
+.kasou_about{
+  /* border: 5px solid #df1414; */
+  /* padding-top: 4.17%;;
+  padding-bottom: 8.3%;
+   */
+
+   padding-top: clamp(24px, 4vw, 48px);
+  padding-bottom: clamp(32px, 8vw, 96px);
+}
+
+
+/* アバウト_大見出し */
+.kasou_about_midasi{
+  /* border: 5px solid #73da24; */
+  font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(48px, 8vw, 96px);
+   color: #1E1E1E;
+
+   /* margin-top: 4.17%; */
+   /* margin-left: 4.17%;
+   margin-bottom: 9.17%; */
+
+   margin-left: clamp(12px, 4vw, 48px);
+  margin-bottom: clamp(16px, 9vw, 96px);
+
+}
+
+/* .kasou_about_oya{
+  border: 5px solid #24d1da;
+} */
+
+.kasou_face{
+  /* border: 5px solid #da24a9; */
+  display: flex;
+
+  
+  gap: clamp(8px, 2.5vw, 24px);
+}
+
+.kasou_face img{
+  /* border: 5px solid #3024da; */
+    /* width: 344px;
+    height: 344px;
+
+    margin-left: 8.33%;
+    margin-right: 4.15%;
+    margin-bottom: 4.15%;    */
+
+margin-left: 8.33%;
+
+
+    width: clamp(180px, 35vw, 344px);
+  aspect-ratio: 1 / 1;  /* 正方形を維持 */
+  height: auto;
+  object-fit: cover;
+  
+}
+
+.kasou_about_neme{
+   /* border: 5px solid #242ada; */
+   
+   display: flex;
+  justify-content: center; /* 横方向中央 */
+  align-items: center;      /* 縦方向中央 */
+  width: 100%;          /* 画面いっぱいに高さをとる場合 */
+
+  /* padding: clamp(4px, 1vw, 12px); */
+}
+
+.kasou_about_neme p{
+   /* border: 5px solid #24da64; */
+
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(40px, 8.9vw, 107px);
+   color: #ffffff;
+
+
+   
+}
+
+/*  -- 全体＿スキル＿学校＿資格＿趣味＿強み ＝＝＝-- */
+.kasou_about_nakami_oya{
+ /* border: 5px solid #ceda24;  */
+ display: flex;
+ justify-content: space-between;
+ 
+}
+
+.space {
+  display: block;
+  height: 0.5em; /* 半行ぶんの隙間 */
+}
+
+/* スキル＿学校＿資格＿趣味＝＝＝ */
+.kasou_about_kodomo{
+  /* border: 5px solid #245bda;  */
+  margin-left: 8.33%;
+}
+
+.kasou_skills,.kasou_university,.kasou_qualifications,.kasou_hobbies,.kasou_strong_points{
+  font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(24px, 4vw, 48px);
+   color: #1E1E1E; 
+   margin-bottom: -1.7%; 
+}
+
+.kasou_skills_bun{
+  font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: clamp(14px, 2vw, 24px);
+   color: #ffffff; 
+}
+
+.kasou_university_bun,.kasou_university_bun,.kasou_hobbies_bun,.kasou_strong_points_bun{
+  font-family: "Noto Sans JP", sans-serif;
+   font-weight: 800;
+   font-style: normal;
+   font-size: clamp(14px, 1.5vw, 16px);
+   color: #ffffff; 
+}
+
+/* スキル＿学校＿資格＿趣味 */
+
+/* 強み＝＝＝ */
+.kasou_about_tuyomi{
+  /* border: 5px solid #245bda;  */
+  margin-right: 8.33%;
+  
+}
+
+.kasou_about_tuyomi p{
+  text-align: right;
+}
+
+
+/* 強み */
+
+/* 下層＿＿アバウト＿ＢＡＣＫボタン＝＝＝ */
+
+.kasou_about_btn{
+   background-color: #ffffff;
+   border: 3px solid #1E1E1E;
+   width: 175px;
+   height: 50px;
+
+   display: flex;              /* ←ボタンの中を“並べられる箱”にする */
+  align-items: center;        /* ←上下まんなか */
+  justify-content: center;    /* ←左右まんなか */
+
+  margin: auto;  
+  margin-top: 4.17%;
+  /* margin-bottom: 16.6%; */
+  
+}
+
+.kasou_about_btn p {
+   font-family: "Barlow Semi Condensed", sans-serif;
+   font-weight: 900;
+   font-style: normal;
+   font-size: 36px;
+   color: #1E1E1E;  
+
+  
+}
+
+.kasou_about_btn a {
+   color: #1E1E1E;          /* ←黒にする */
+  text-decoration: none;   /* 下線を消す */
+
+  
+}
+
+/* ボタン色薄くなる */
+
+.kasou_about_btn a{
+  transition: opacity 0.3s ease;
+}
+
+.kasou_about_btn a:hover{
+   opacity: 0.6;
+}
+
+
+/* 下層＿アバウト＿ＢＡＣＫボタン */
+
+/* ====== ここから 800px 以下（スマホ/タブレット想定）の切替 ====== */
+@media (max-width: 800px){
+
+  /* 1カラム化＆中央寄せ */
+  .kasou_about_nakami_oya{
+    display: flex;
+    flex-direction: column;                /* 上下に積む */
+    align-items: center;                   /* 中央に寄せる */
+    justify-content: flex-start;
+    gap: clamp(12px, 4vw, 24px);
+  }
+
+  /* 左右の固定%マージンをやめて、中央＆余白はpaddingで確保 */
+  .kasou_about_kodomo,
+  .kasou_about_tuyomi{
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: clamp(16px, 6vw, 32px);
+    padding-right: clamp(16px, 6vw, 32px);
+    width: min(100%, 680px);               /* 画面幅に応じて最大幅を制御 */
+  }
+
+  /* 強みテキストはスマホ時は中央揃えに変更 */
+  .kasou_about_tuyomi p{
+    text-align: center;
+  }
+
+  /* 見出し・本文どちらも中央揃え（トップと同じ見せ方に） */
+  .kasou_skills,
+  .kasou_university,
+  .kasou_qualifications,
+  .kasou_hobbies,
+  .kasou_strong_points,
+  .kasou_skills_bun,
+  .kasou_university_bun,
+  .kasou_hobbies_bun,
+  .kasou_strong_points_bun{
+    text-align: center;
+  }
+
+  /* BACKボタンも可変に（任意） */
+  .kasou_about_btn{
+    width: clamp(160px, 60vw, 220px);
+    height: clamp(44px, 10vw, 56px);
+    margin-top: clamp(16px, 6vw, 36px);
+  }
+
+  .kasou_about_btn p{
+    font-size: clamp(18px, 5vw, 24px);
+  }
+}
+
+@media (max-width: 800px){
+  .kasou_skills,
+  .kasou_university,
+  .kasou_qualifications,
+  .kasou_hobbies,
+  .kasou_strong_points{
+    margin-bottom: clamp(0.003px, 0.03vw, 20px); /* ←ここの距離を自由に調整 */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*下層＿ワークス_オール＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+.kasou_syousai_ring_btn_all_all {
+  color: #D64E29
+}
+
+.kasou_syousai_ring_btn_product_all{
+  color: #1E1E1E
+}
+
+/*下層＿ワークス_オール＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+
+
+/*下層＿ワークス_ウェブデイレクション＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+
+/*下層＿ワークス_ウェブデイレクション＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*下層＿リング＿ワークス詳細＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+/* ※ヘッターフッターはトップページと共通 */
+
+
+/* 下層＿リング詳細＿見出し＿ボタン＝＝＝ */
+
+.kasou_syousai_ring_oya{
+  /* border: 5px solid #6a2873; */
+  /* max-width: 1200px;
+  width: 100%;*/
+  
+}
+
+.kasou_works_ring_ko{
+  /* border: 5px solid #db5e5e; */
+
+  padding-right: 4.17%;
+  padding-left: 4.17%;
+  padding-bottom: 0%;
+  padding-top: 4.17%;
+}
+
+.kasou_works_ring_ko .kasou_works_syousai_midasi {
+  /* border: 5px solid #3846c4; */
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+  font-size: clamp(48px, 8vw, 96px);
+  color: #D64E29
+  
+}
+
+.kasou_syousai_ring_{
+  margin-bottom: 4.17%;;
+}
+
+
+.kasou_syousai_ring_btn_ko {
+  /* border: 5px solid #7fe38c; */
+  display: flex;
+  justify-content: flex-end;
+  gap: 1%;
+}
+
+.kasou_syousai_ring_btn_ko p{
+  font-size: clamp(12px, 5vw, 40px); 
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.kasou_syousai_ring_btn_ko a{
+  text-decoration: none;
+  color: #1E1E1E; /* 黒 */
+  
+}
+
+.kasou_syousai_ring_btn_product {
+  color: #D64E29
+}
+
+/* ボタン色薄くなる */
+
+.kasou_syousai_ring_btn_ko a{
+  transition: opacity 0.3s ease;
+}
+
+.kasou_syousai_ring_btn_ko a:hover{
+   opacity: 0.6;
+}
+
+
+/* 見出し＿ボタン */
+
+/* 下層＿リング詳細＿大見出し＝＝＝ */
+
+.kasou_syousai_ring_oomidasi{
+  /* border: 5px solid #284f73; */
+
+  padding-right: 4.17%;
+  padding-left: 4.17%;
+  
+}
+
+.kasou_syousai_ring_oomidasi_1{
+  /* border: 5px solid #2e7328; */
+
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    font-size: clamp(30px, 7vw, 90px);
+}
+
+.kasou_syousai_ring_oomidasi_2{
+  /* border: 5px solid #287273; */
+
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    font-size: clamp(12px, 1.5vw, 16px);
+}
+/* 下層＿リング詳細＿大見出し*/
+
+/* 下層＿リング詳細＿画像＝＝＝＝＝*/
+
+.kasou_syousai_ring_mv img {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  margin-bottom: 4.17%;
+}
+
+/* 下層＿リング詳細＿画像*/
+
+
+/* 下層＿リング詳細＿文＿内容＝＝＝＝*/
+.kasou_syousai_ring_bun_oya{
+  /* border: 5px solid #287273; */
+
+  /* padding-right:20.83%;
+  padding-left:20.83%; */
+  padding-inline: clamp(100px, 22vw, 320px); 
+
+  
+}
+
+
+/* タブレット以下は 50px に */
+/* @media (max-width: 1100px){
+  .kasou_syousai_ring_bun_oya{
+    padding-inline: 50px;
+  }
+} */
+
+@media (max-width: 800px){
+  .kasou_syousai_ring_bun_oya{
+    padding-inline: clamp(10px, 7vw, 200px);
+  }
+}
+
+/* .kasou_syousai_ring_bun_oya p{
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+} */
+
+/* ページ数 */
+.kasou_syousai_ring_bun_peg_midasi{
+  color: #AEAEAE;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+.kasou_syousai_ring_bun_peg_bun {
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+  
+}
+
+/* 制作時間 */
+.kasou_syousai_ring_bun_zikan_midasi{
+  color: #AEAEAE;
+   font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+
+.kasou_syousai_ring_bun_zikan_midasi_bun{
+  /* border: 1px solid #8ad178; */
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+/* 制作時期 */
+.kasou_syousai_ring_bun_kikan_midasi{
+  color: #AEAEAE;
+   font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+
+.kasou_syousai_ring_bun_kikan_bun{
+  /* border: 1px solid #8ad178; */
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+/* コンバージョン */
+.kasou_syousai_ring_bun_cv_midasi{
+  /* border: 1px solid #8ad178; */
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+.kasou_syousai_ring_bun_cv_bun{
+  /* border: 1px solid #8ad178; */
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+
+/* ベネフィット */
+
+.kasou_syousai_ring_bun_bf_midasi{
+  /* border: 1px solid #b8346b; */
+  
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+
+.kasou_syousai_ring_bun_bf_bun{
+  /* border: 1px solid #d1b737; */
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+
+.kasou_syousai_ring_bun_bf_bun_atama{
+  
+  width: clamp(50px, 11vw, 160px);
+
+  /* border: 1px solid #d1b737;
+    color: #1E1E1E;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: clamp(8px, 1vw, 16px);
+   */
+}
+
+/* ターゲット */
+.kasou_syousai_ring_bun_tg_midasi{
+  /* border: 1px solid #8ad178; */
+ 
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+.kasou_syousai_ring_bun_tg_bun{
+  /* border: 1px solid #8ad178;  */
+
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+
+.kasou_syousai_ring_bun_tg_bun_atama{
+  
+  width: clamp(50px, 11vw, 160px);
+}
+
+.kasou_syousai_ring_bun_tg_kinou{
+  display: flex;
+}
+
+.kasou_syousai_ring_bun_tg_kanzyou{
+  display: flex;
+}
+
+.kasou_syousai_ring_bun_tg_nenrei{
+  display: flex;
+}
+
+.kasou_syousai_ring_bun_tg_raifu{
+  display: flex;
+}
+
+.kasou_syousai_ring_bun_tg_kati{
+  display: flex;
+}
+
+.kasou_syousai_ring_bun_tg_sumika{
+  display: flex;
+}
+
+.kasou_syousai_ring_bun_tg_koudou{
+  display: flex;
+}
+
+/* コンセプト */
+.kasou_syousai_ring_bun_cp_midasi{
+  /* border: 1px solid #8ad178; */
+ 
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+.kasou_syousai_ring_bun_csp_bun{
+  /* border: 1px solid #8ad178; */
+
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+/* 使用ツール */
+.kasou_syousai_ring_bun_tl_midasi{
+  /* border: 1px solid #8ad178; */
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+.kasou_syousai_ring_bun_tl_bun{
+  /* border: 1px solid #8ad178;  */
+
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+}
+/* 下層＿リング詳細＿文＿内容*/
+
+
+
+
+
+/* 下層＿リング詳細＿ボタン＝＝＝＝*/
+
+.kasou_syousai_ring_btn_oya{
+  /* border: 5px solid #6e7328; */
+
+  padding-top: 4.17%;
+  padding-bottom: 8.3%;
+}
+
+.kasou_syousai_ring_btn_oya a{
+  text-decoration: none;
+}
+
+.kasou_syousai_ring_btn{
+
+  background-color: #1E1E1E;
+    /* border: 3px solid #1E1E1E; */
+    width: 100%;
+    max-width: clamp(240px, 60vw, 380px);
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    margin-top: 4.17%;
+}
+
+.kasou_syousai_ring_btn p{
+color: #ffffff;
+
+font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+
+    font-size: clamp(14px, 2vw, 24px);
+}
+
+
+/* ボタン色薄くなる */
+
+.kasou_syousai_ring_btn_oya a{
+  transition: opacity 0.3s ease;
+}
+
+.kasou_syousai_ring_btn_oya a:hover{
+   opacity: 0.6;
+}
+
+
+/* 下層＿リング詳細＿ボタン*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*下層＿ウェブポートフォリオ＿ワークス詳細＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+/* ※ヘッターフッターはトップページと共通 */
+
+
+
+
+
+
+
+
+
+
+
+/*下層＿ネオンバーリーフレット＿ワークス詳細＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+/* ※ヘッターフッターはトップページと共通 */
+
+.kasou_syousai_neonnber_oomidasi{
+  /* border: 5px solid #972828; */
+  padding-right: 4.17%;
+  padding-left: 4.17%;
+
+}
+
+.kasou_syousai_neonber_oomidasi_1{
+  /* border: 5px solid #2a9728; */
+
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+  font-size: clamp(12px, 5vw, 40px); 
+
+}
+
+.kasou_syousai_neonber_oomidasi_2{
+  /* border: 5px solid #2a9728; */
+
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    font-size: clamp(12px, 1.5vw, 16px); 
+
+    /* margin-bottom: -1.3em;  */
+    /* ← ここ詰める */
+
+}
+
+.kasou_syousai_neonber_oomidasi_3{
+  /* border: 5px solid #2a9728; */
+
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+   font-size: clamp(30px, 7vw, 90px); 
+
+   margin-top: 0; /* 上の余白いらないなら0に */
+   
+}
+
+
+/* 下層＿ネオンバー詳細＿画像＝＝＝＝＝*/
+
+.kasou_syousai_neonber_mv img {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  margin-bottom: 4.17%;
+}
+
+
+/* 下層＿リング詳細＿文＿内容＝＝＝＝*/
+
+
+/* 下層＿リング詳細＿設置場所＝＝＝＝*/
+.kasou_syousai_neonber_bun_oku_midasi{
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+    font-style: normal;
+  font-size: clamp(14px, 2vw, 24px);
+}
+
+.kasou_syousai_neonber_bun_oku_bun{
+  color: #1E1E1E;
+  font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  font-size: clamp(8px, 1vw, 16px);
+
+}

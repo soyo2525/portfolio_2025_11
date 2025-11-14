@@ -1,0 +1,243 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+
+
+<title>PORTFOLIO_NEON&nbsp;BAR</title>
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+
+<!-- ビューポート -->
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- グーグルフォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<!--jQuery本体-->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!--ready関数-->
+   <!-- ============ ハンバーガー_ドロワー ============  -->
+ <script>
+$(function(){
+  $(".burger_btn").on("click", function(){
+    $(this).toggleClass("active"); // バツ / ハンバーガー 切替
+    $(".drawer_menu").slideToggle(300); // 下へドロワー
+  });
+});
+
+// 画面幅が変わったら、PC幅になった瞬間にドロワーを畳む
+  function closeDrawerOnDesktop(){
+    if (window.innerWidth > 800){
+      $(".drawer_menu").hide();          // ドロワーを閉じる
+      $(".burger_btn").removeClass("active"); // × → 三本線に戻す
+    }
+  }
+  $(window).on("resize", closeDrawerOnDesktop);
+  closeDrawerOnDesktop(); // 初回も実行
+  
+
+</script>
+
+</head>
+
+
+<body>
+
+<!-- 固定ヘッダー -->
+<header class="header">
+    <div class="logo">
+        <a href="../index.html">SOYO</a>
+    </div>
+
+<!-- ハンバーガーヘッダー ＝＝＝＝-->
+<button class="burger_btn"><span></span><span></span><span></span></button>
+
+    <!-- PC用 パンくず -->
+    <div class="header_pankuzu">
+    <a href="../index.html">HOME</a>&nbsp;/&nbsp;<a href="../about_/index.html">ABOUT</a>&nbsp;/&nbsp;<a href="../works_all/index.html" class="works_btn">WORKS</a>
+    </div>
+
+    <!-- ドロワーヘッダー ＝＝＝＝-->
+<nav class="drawer_menu">
+  <a href="../index.html">HOME</a>
+  <a href="../about_/index.html">ABOUT</a>
+  <a href="../works_all/index.html" class="works_btn">WORKS</a>
+</nav>
+
+
+</header>
+
+
+    
+
+    <main class="works_kasou_syousai">
+        <!-- ワークス＿下層＿リング詳細＿ -->
+
+        <!-- 大見出し＿メニューALL====-->
+        <div class="kasou_syousai_ring_oya">
+            
+            <div class="kasou_works_ring_ko">
+                <div class="kasou_syousai_ring_">
+                    <h1 class="kasou_works_syousai_midasi">WORKS</h1>
+                </div>
+
+                <div class="kasou_syousai_ring_btn_ko">
+                    <a href="../works_all/index.html">
+                    <p class="kasou_syousai_ring_btn_all">/&nbsp;ALL&nbsp;/</p>
+                    </a>
+                    <!-- <p>/</p>
+                    <p class="kasou_syousai_ring_btn_product">WEB&nbsp;PRODUCT</p>
+                    <p>/</p>
+                    <p class="kasou_syousai_ring_btn_graphicdesing"> GRAPHIC&nbsp;DESIGN</p> -->
+                </div>
+            </div>
+
+             <!-- リーフレット大見出し====-->
+
+            <div class="kasou_syousai_neonnber_oomidasi">
+              <p class="kasou_syousai_neonber_oomidasi_1">GROUP PRODUCTION</p>
+              <p class="kasou_syousai_neonber_oomidasi_2">新店舗の雰囲気を伝えるための</p>
+              <p class="kasou_syousai_neonber_oomidasi_3">カクテルBARリーフレット</p>
+            </div>
+            <!-- リーフレットｍｖ画像====-->
+            <div class="kasou_syousai_neonber_mv">
+                <img src="../img/works_mv_neonbar_w2000xh1429.png" alt="ネオンバーリーフレットの画像">
+            </div>
+
+            <div class="kasou_syousai_ring_bun_oya">
+                <p class="kasou_syousai_ring_bun_peg_midasi">担当箇所</p>
+                <p class="kasou_syousai_ring_bun_peg_bun">デザイン/企画</p>
+                <br>
+
+                <p class="kasou_syousai_ring_bun_zikan_midasi">制作時間</p>
+                <p class="kasou_syousai_ring_bun_zikan_midasi_bun">19H</p>
+                <br>
+
+                <p class="kasou_syousai_ring_bun_kikan_midasi">制作時期</p>
+                <p class="kasou_syousai_ring_bun_kikan_bun">2025.7</p>
+                <br>
+
+                <p class="kasou_syousai_ring_bun_cv_midasi">コンバージョン</p>
+                <p class="kasou_syousai_ring_bun_cv_bun"> 混在層に向けて、認知拡大・新規来店を促す。
+                    <br>割引チケットの付属（来店動機の後押し）
+                </p>
+                <br>
+                
+                <p class="kasou_syousai_ring_bun_bf_midasi">ベネフィット</p>
+                
+                <!-- <div class="kasou_syousai_ring_bun_tg_kinou">
+                    <div class="kasou_syousai_ring_bun_bf_bun_atama">
+                        <p class="kasou_syousai_ring_bun_bf_bun">機能的：</p>
+                    </div>
+                    <p class="kasou_syousai_ring_bun_bf_bun">パラジウムについて記載</p>
+                </div> -->
+                <div class="kasou_syousai_ring_bun_tg_kanzyou">
+                    <!-- <br> -->
+                    <div class="kasou_syousai_ring_bun_bf_bun_atama">
+                    <p class="kasou_syousai_ring_bun_bf_bun">感情的：</p>
+                    </div>
+                    <p class="kasou_syousai_ring_bun_bf_bun">行ってみたい！と思わせる期待感
+                     <br>大人っぽい自分になれる自己表現</p>
+                </div>
+            
+                <br>
+
+                <p class="kasou_syousai_ring_bun_tg_midasi">ターゲット</p>
+
+                <div class="kasou_syousai_ring_bun_tg_nenrei">
+                    <div class="kasou_syousai_ring_bun_tg_bun_atama">
+                    <p class="kasou_syousai_ring_bun_tg_bun">年齢層：</p>
+                    </div>
+                    <p class="kasou_syousai_ring_bun_tg_bun">20～25 歳前後の男女<br>
+                    </p>
+                </div>
+
+                <div class="kasou_syousai_ring_bun_tg_raifu">
+                    <div class="kasou_syousai_ring_bun_tg_bun_atama">
+                        <p class="kasou_syousai_ring_bun_tg_bun">ライフスタイル：</p>
+                    </div>
+                        <p class="kasou_syousai_ring_bun_tg_bun">放課後や仕事終わりに居酒屋などで過ごすことが多く、
+                            <br>気軽に立ち寄れる“次の一軒”を探している都会的な若者。
+                        </p>
+                </div>
+                    
+                <div class="kasou_syousai_ring_bun_tg_kati">
+                    <div class="kasou_syousai_ring_bun_tg_bun_atama">
+                        <p class="kasou_syousai_ring_bun_tg_bun"> 価値観・ニーズ：</p>
+                   </div>
+                   <p class="kasou_syousai_ring_bun_tg_bun">高級すぎず手が届く価格で、大人な雰囲気と特別感を味わいたい。
+                    <br>人と被らないおしゃれな空間で、友人や恋人と印象に残る時間を過ごしたい。
+                    </p>
+                </div>
+
+                <div class="kasou_syousai_ring_bun_tg_sumika">
+                    <br>
+                    <div class="kasou_syousai_ring_bun_tg_bun_atama">
+                        <p class="kasou_syousai_ring_bun_tg_bun">居住地：</p>
+                    </div>
+                    <p class="kasou_syousai_ring_bun_tg_bun">都内在住</p>
+                </div>
+
+                <!-- <div class="kasou_syousai_ring_bun_tg_koudou">
+                    <br>
+                    <div class="kasou_syousai_ring_bun_tg_bun_atama">
+                        <p class="kasou_syousai_ring_bun_tg_bun">行動傾向：</p>
+                   </div>
+                   <p class="kasou_syousai_ring_bun_tg_bun">SNSで新しいブランドをチェック</p>
+                    <p class="kasou_syousai_ring_bun_tg_bun">実際に触って質感を確かめたいので来店必須</p>
+                </div>
+                <br> -->
+
+                <br>
+                <p class="kasou_syousai_neonber_bun_oku_midasi">設置場所</p>
+                <p class="kasou_syousai_neonber_bun_oku_bun">居酒屋などの飲食店</p>
+                <br>
+
+                <p class="kasou_syousai_ring_bun_cp_midasi">コンセプト</p>
+                <p class="kasou_syousai_ring_bun_csp_bun">ネオン・ポップな雰囲気。「モノトーン＋カクテルの色が映えるような空間」</p>
+                <br>
+
+                <p class="kasou_syousai_ring_bun_tl_midasi">使用ツール</p>
+                <p class="kasou_syousai_ring_bun_tl_bun">Illustrator / Photoshop </p>
+
+
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+
+            </div>
+
+            <!-- <div class="kasou_syousai_ring_btn_oya">
+
+                <a href="../ring_site_ba/index.html">
+                    <div class="kasou_syousai_ring_btn">
+                        <p>サイトはこちら</p>
+                    </div>
+                </a>
+
+            </div> -->
+
+        </div>
+
+         
+       
+
+
+    </main>
+
+    <footer class="footer">
+        <p>🄫2025.ARAISOYO</p>
+    </footer>
+
+
+</body>
+
+</html>

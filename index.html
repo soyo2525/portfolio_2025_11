@@ -1,0 +1,186 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PORTFOLIO_TOP</title>
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+
+<!-- ビューポート -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- グーグルフォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<!--jQuery本体-->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!--ready関数-->
+<script>
+$(function(){
+
+   
+    /* ============ メインビジュアルの自動スライド ============ */
+    // ① .mv 内のimgを全部取得
+    const $slides = $('.mv img');
+    // ② 最初は全部隠して1枚目だけ見せる
+    let i = 0;
+    $slides.hide().eq(0).show();
+    // ③ 一定間隔で「今のをfadeOut → 次をfadeIn」
+    setInterval(function(){
+      $slides.eq(i).fadeOut(800);        // 0.8秒で消える
+      i = (i + 1) % $slides.length;      // 最後までいったら0に戻る
+      $slides.eq(i).fadeIn(800);         // 0.8秒で現れる
+    }, 3500);                             // 3.5秒ごとに切替
+
+});
+</script>
+
+
+ <!-- ============ ハンバーガー_ドロワー ============  -->
+ <script>
+$(function(){
+  $(".burger_btn").on("click", function(){
+    $(this).toggleClass("active"); // バツ / ハンバーガー 切替
+    $(".drawer_menu").slideToggle(300); // 下へドロワー
+  });
+});
+
+// 画面幅が変わったら、PC幅になった瞬間にドロワーを畳む
+  function closeDrawerOnDesktop(){
+    if (window.innerWidth > 800){
+      $(".drawer_menu").hide();          // ドロワーを閉じる
+      $(".burger_btn").removeClass("active"); // × → 三本線に戻す
+    }
+  }
+  $(window).on("resize", closeDrawerOnDesktop);
+  closeDrawerOnDesktop(); // 初回チェック
+  
+
+</script>
+
+
+</head>
+
+<body>
+<!-- 固定ヘッダー -->
+<header class="header">
+<div class="logo">
+    <a href="index.html">SOYO</a>
+</div>
+
+<!-- ハンバーガーヘッダー ＝＝＝＝-->
+<button class="burger_btn"><span></span><span></span><span></span></button>
+
+<!-- PC用 パンくず -->
+ <div class="header_pankuzu">
+<a href="index.html">HOME</a>&nbsp;/&nbsp;<a href="about_/index.html">ABOUT</a>&nbsp;/&nbsp;<a href="works_all/index.html" class="works_btn">WORKS</a>
+</div>
+
+<!-- ドロワーヘッダー ＝＝＝＝-->
+<nav class="drawer_menu">
+  <a href="index.html">HOME</a>
+  <a href="about_/index.html">ABOUT</a>
+  <a href="works_all/index.html" class="works_btn">WORKS</a>
+</nav>
+
+</header>
+
+    <!-- ================= メインビジュアル（自動スライド） ================= -->
+    <!-- 画像の順番にフェードで切替。object-fit:coverで「ぼけない全面」 -->
+    <div class="mv">
+      <img src="img/mv-1.png" alt="スライド１">
+      <img src="img/mv-2.png" alt="スライド２">
+      <img src="img/mv-3.png" alt="スライド３">
+      <img src="img/mv-4.png" alt="スライド４">
+    </div>
+
+    <main>
+        <!-- アバウト＿トップページ -->
+        <div class="top_about">
+            <h1 class="top_about_midasi">ABOUT</h1>
+         <div class="top_about_oya">
+            <div class="top_face">
+                <img src="img/face_w2000xh2000.png" alt="顔写真">
+            </div>
+
+            <div class="top_about_nakami">
+                <div class="top_about_namae_yuyomi">
+                    <h2>ARAI&nbsp;SOYO</h2>
+                    <p class="top_strong_points">STRONG&nbsp;POINTS</p>
+                    <p class="top_strong_points_bun">共感力&nbsp;/&nbsp;創造力&nbsp;/&nbsp;前進力</p>
+                </div>
+                <div class="top_about_skills">
+                    <p class="top_skills">SKILLS</p>
+                    <p class="top_skills_bun">
+                      Illustrator / Photoshop / HTML / CSS / jQuery /
+                      <br>Figma / GitHub / Visual Studio Code /
+                    </p>
+
+                </div>
+            </div>
+         </div>
+
+                <!-- ボタン -->
+            <div class="top_about_btn"><a href="about_/index.html"><p>MORE</p></a></div>
+
+        </div>
+
+       <!-- ワークス＿トップページ -->
+        <div class="top_works">
+            <h1 class="top_works_midasi">WORKS</h1>
+
+
+            <div class="top_warks_nakami">
+           
+            <a href="works_ring_/index.html">
+            <div class="top_works_ring">
+                <div class="mok_img_box">
+                <img src="img/works_ring_w1050xh750.png" alt="リングサイト写真">
+                </div>
+
+                <p class="top_works_bunrui">WEB&nbsp;SITE</p>
+                <p class="top_works_namae">リングサイト</p>
+            </div>
+            </a>
+
+            <a href="works_neonbar_/index.html">
+            <div class="top_works_neonbar">
+                <div class="mok_img_box">
+                <img src="img/works_neonbar_w1050xh750.png" alt="ネオンBARリーフレット写真">
+                </div>
+                <p class="top_works_bunrui">GRAPHIC&nbsp;DESIGN</p>
+                <p class="top_works_namae">カクテルBAR リーフレット</p>
+            </div>
+            </a>
+
+             <a href="works_portfolio_/index.html">
+            <div class="top_works_portfolio">
+                <div class="mok_img_box">
+                <img src="img/works_portfolio_w1050xh750.png" alt="ポートフォリオサイト写真">
+                </div>
+                
+                <p class="top_works_bunrui">WEB&nbsp;SITE</p>
+                <p class="top_works_namae">ポートフォリオサイト</p>
+            </div>
+            </a>
+
+            </div>
+            <!-- ボタン -->
+            <!-- <div class="top_works_btn">MORE</div> -->
+        </div>
+
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy;2025.ARAISOYO</p>
+    </footer>
+
+
+</body>
+
+</html>

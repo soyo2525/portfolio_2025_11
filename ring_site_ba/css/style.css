@@ -1,0 +1,872 @@
+@charset "utf-8";
+
+a:link{text-decoration: none;color:#666666;}
+    a:visited {text-decoration: none;color:#666666;}
+    a:hover{text-decoration: none;color: #222222;}
+    a:active {text-decoration: none;color: #666666;}
+
+body{
+   /* width: 1200px;      /* デザイン幅 */
+   /* margin: 0 auto;     /* 左右オートで中央寄せ */
+    font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+    font-weight: 600;
+    color: #666666;
+}
+
+/* ヘッダー */
+header {
+  /*border: 5px solid #cf1515;*/
+   width: 1200px;
+   margin: 0 auto;
+    display: flex;
+    justify-content: center;  /* 横方向の中央寄せ   なぜかパでイングきかない*/
+    align-items: center;        /* ←これが重要：縦中央揃え */
+    margin-top: -15px;
+    margin-bottom: 10px;
+}
+
+.rogo{
+    margin-right: 350px;
+   
+}
+
+.rogo img{
+  margin-top: 30px;
+  margin-right: 60px;
+  
+  
+}
+
+nav {
+    display: flex;
+    align-items: center;        /* nav内でも縦中央 */
+    padding-top: 45px;
+    
+}
+
+.guronabi {
+ /* border: 3px solid #000;*/
+    display: flex;
+    align-items: center;        /* テキスト行のベースラインズレ防止 */
+    list-style-type: none;
+    margin-right: 35px;
+    padding-top: 5px;
+
+    a:link{text-decoration: none;color:#666666;}
+    a:visited {text-decoration: none;color:#666666;}
+    a:hover{text-decoration: none;color: #222222;}
+    a:active {text-decoration: none;color: #666666;}
+
+
+    
+
+}
+
+.guronabi li {
+  margin-right: 30px; /* デフォルトで右に60px */
+}
+
+.guronabi li:last-child {
+  margin-right: 0; /* 最後だけ0にする */
+}
+
+
+.guronabibotan {
+  display: flex;          /* 横並びにする */
+  align-items: center;    /* 縦位置を揃える */
+ 
+}
+
+.guronabibotan img {
+  width: 20px;            /* アイコンの大きさはお好み */
+  margin-right: 30px;     /* 基本は60px空ける */
+}
+
+.guronabibotan img:last-child {
+  margin-right: 0;        /* 最後だけ0にする */
+}
+
+main{
+  width: 1200px;
+   margin: 0 auto;
+}
+
+.mv{
+  margin-bottom: 100px;
+}
+
+.ring{
+  margin-bottom: 200px;
+  
+}
+
+h2{
+  text-align: center;   /* h2 やテキストを中央寄せ */
+  font-size: 25px;
+  margin-bottom: 70px;
+}
+
+.ring2{
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  font-size: 13px;
+  margin-bottom: 200px;
+}
+
+.ring2 img{
+  margin-bottom: 5px;
+}
+
+.ring2 {
+  margin-bottom: 65px;
+}
+
+.item_top_1{
+  a img{transition:0.2s;}
+  a img:hover{opacity:0.8;}
+
+  a:link{text-decoration: none;color:#666666;}
+    a:visited {text-decoration: none;color:#666666;}
+    a:hover{text-decoration: none;color: #666666;}
+    a:active {text-decoration: none;color: #666666;}
+
+
+}
+
+.item_top_1 p {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.item_top_2 p {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.item_top_3 p {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.item_top_4 p {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.item_top_5 p {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.more1{
+  display: flex;
+  justify-content: center;
+
+  a img{transition:0.2s;}
+  a img:hover{opacity:0.8;}
+
+  
+}
+
+.about2 img{
+  margin-bottom: 60px;
+}
+
+h3{
+  font-size: 20px;
+  text-align: center;   /* h2 やテキストを中央寄せ */
+  margin-bottom: 25px;
+}
+
+.about_fot{
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom:65px;
+
+}
+
+.paragazou{
+  margin-bottom: 10px;
+}
+
+.about_1 p{
+  display: flex;
+  justify-content: center;
+}
+.about_2 p{
+  display: flex;
+  justify-content: center;
+}
+.about_3 p{
+  display: flex;
+  justify-content: center;
+}
+.about_4 p{
+  display: flex;
+  justify-content: center;
+}
+
+.about{
+  margin-bottom: 100px;
+  
+}
+
+.more2{
+  display: flex;
+  justify-content: center;
+
+  a img{transition:0.2s;}
+  a img:hover{opacity:0.8;}
+
+  
+}
+
+/*ショップ*/
+.shop {
+  height: 710px;
+  background-image: url(../img/top_15.png) ;
+  padding-top: 100px;
+  margin-bottom: 150px;
+}
+
+/* 見出し */
+.shop h2{
+  
+  color: #ffffff;
+}
+
+.shop_box{
+  display: flex;
+  padding-left: 125px;
+  padding-right: 125px;
+  justify-content: space-between;
+}
+
+/* Googleマップ */
+.map_2{
+  width: 350px;
+  font-size: 16px;
+  color: #ffffff;
+  background-color: #252525;
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+}
+  
+
+.map_2 .map_2_{
+  margin-bottom: 20px;
+}
+
+.map_2 img {
+  a img{transition:0.2s;}
+  a img:hover{opacity:0;}
+
+}
+
+.map_2 .map_2_tel{
+  margin-bottom: 45px;
+}
+
+/* NEWS */
+
+.news{
+  width: 1100px;
+  margin: 0 auto;
+  margin-bottom: 100px;
+}
+
+.news h2{
+  margin-bottom: 60px;
+} 
+
+.news_1{
+  border-bottom: 1px solid #252525;
+  padding: 12px;
+  display: flex;
+  margin-bottom: 1px;
+}
+
+.news_1 img{
+  margin-right: 45px;
+}
+
+.news_2{
+  padding: 12px;
+  display: flex;
+
+}
+
+.news_1_bun{
+  /*border: 3px solid #dc0404;*/
+  display: flex;
+  align-items: center;
+  
+}
+
+.news_2_bun{
+  /*border: 3px solid #30c628;*/
+  display: flex;
+  align-items: center;
+}
+
+.news_2 img{
+  margin-right: 45px;
+}
+
+/* FOOTER */
+
+footer{
+  
+  background-color: #000000;
+  margin: 0 auto;
+  padding: 65px;
+  display: flex;
+  justify-content: center;
+
+}
+
+.footer_1{
+  
+  width: 1200px;
+ 
+  margin: auto;
+  
+  
+}
+
+footer .footer_1 .puraibashi- {
+  
+ margin-right: 900px;
+  
+}
+
+/* 単品　リング */
+
+.ring_new_peg img{
+  /*border: 5px solid #a2d018;*/
+  margin-right: 60px;
+}
+
+.new_peg_1 {
+  /*border: 5px solid #18d037;*/
+  text-align:center;   /* h2 やテキストを中央寄せ */
+  font-size: 25px;
+  margin-bottom: 0px;
+  padding-top: 30px;
+  font-weight: 600;
+  
+}
+
+.ring_peg_botan{
+  /*border: 5px solid #bbd018;*/
+  width: 1200px;
+  display: flex;
+  gap: 30px;
+  justify-content: flex-end;
+  margin-bottom: 25px;
+  padding-right: 50px;
+  
+}
+
+/*
+.botan_all{
+  margin-right: 30px;
+}
+
+.botan_new{
+  margin-right: 30px;
+}
+*/
+
+.ring_new_peg{
+ /* border: 5px solid #4f18d0;*/
+  display: flex;
+  margin-bottom: 100px;
+}
+
+.ring_new_bun_0{
+  /*border: 5px solid #a57996;*/
+  font-size: 14px;
+  padding-top: 70px;
+}
+
+.ring_new_bun_1{
+  /*border: 5px solid #d0189c;*/
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 70px;
+  
+  
+}
+
+.ring_new_bun_1 .ring_new_nedan_zeikomi{
+  /*border: 5px solid #d05f18;*/
+  display: flex;
+  justify-content: center;
+ 
+}
+
+.ring_new_mei{
+  font-size: 20px;
+  text-align: center;
+}
+
+.ring_new_nedan{
+ /* border: 5px solid #27d018;*/
+  font-size: 30px;
+  font-weight: 600;
+  color: #333333;
+  display: flex;
+  align-items: flex-end;
+  margin-right: 10px;
+}
+
+.zeikomi{
+  /*border: 5px solid #3718d0;*/
+  font-size: 14px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.ring_new_bun_2{
+  /*border: 5px solid #18c4d0;*/
+  margin-bottom: 30px;
+}
+
+/*.ring_new_bun_3{
+   border: 5px solid #7718d0; 
+} */
+
+
+
+
+
+/*オール＿リング＿アイテム*/
+
+.all_ring{
+  /*border: 5px solid #7718d0;*/
+  
+  width: 1200px;
+  margin: 0 auto; 
+  display: flex;
+  flex-direction: column;
+  
+  font-size: 13px;
+}
+
+.all_ring p{
+  display: flex;
+  justify-content: center;
+}
+
+.all_ring_1{
+  /*border: 5px solid #18d021;*/
+  display: flex;
+  justify-content: space-between;
+  width: 1100px;
+  margin: 0 auto; 
+  margin-bottom: 65px;
+}
+
+.all_ring_2{
+  /*border: 5px solid #2418d0;*/
+  display: flex;
+  justify-content: space-between;
+  width: 1100px;
+  margin: 0 auto; 
+  margin-bottom: 65px;
+}
+
+.all_ring_3{
+  /*border: 5px solid #d018ae;*/
+  display: flex;
+  justify-content: space-between;
+  width: 1100px;
+  margin: 0 auto; 
+  margin-bottom: 100px;
+}
+
+.ring_007{
+  a img{transition:0.2s;}
+  a img:hover{opacity:0.8;}
+
+    a:link{text-decoration: none;color:#666666;}
+    a:visited {text-decoration: none;color:#666666;}
+    a:hover{text-decoration: none;color: #666666;}
+    a:active {text-decoration: none;color: #666666;}
+}
+
+
+/*アバウト＿ページ*/
+
+.about_peg_1{
+  /*border: 5px solid #d018ae;*/
+  font-weight: 600;
+  padding-top: 30px;
+  margin-bottom: 55px;
+  
+}
+
+.about_mv{
+  /*border: 5px solid #1830d0;*/
+  background-image: url(../img/about_2.png);
+  width:1200px ;
+  height:440px ;
+  display: flex;
+  color: #ffffff;
+  padding-left: 167px;
+  margin-bottom: 80px;
+  
+}
+
+.about_tenmei{
+  /*border: 5px solid #18d02a;*/
+  font-size: 36px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 320px;
+
+}
+
+.about_setumei{
+  /*border: 5px solid #d0d018;*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about_setumei_1{
+  font-size: 20px;
+  font: weight 300px; 
+  text-align: center; 
+  margin-bottom: 30px;
+}
+
+.about_setumei_2{
+  font-size: 13px;
+  font: weight 400;
+  text-align: center; 
+  
+}
+
+.about_peg_2{
+  /*border: 5px solid #d0184c;*/
+  margin-bottom: 30px;
+}
+
+.about_parajiumu{
+  /*border: 5px solid #18d08d;*/
+  width: 1040px;
+  margin: auto;
+  margin-bottom: 100px;
+}
+
+.about_tyu_midasi{
+  /*border: 5px solid #d07d18;*/
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about_bun{
+  /*border: 5px solid #3718d0;*/
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.reametaru{
+ /*border: 5px solid #d01818;*/
+  display: flex;
+  background-color: #f0f0f0;
+  margin-bottom: 45px;
+}
+
+.about_bun_0{
+ /* border: 5px solid #18d02a;*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: auto;
+}
+
+.about_bun_0 p{
+  text-align:center;   /* h2 やテキストを中央寄せ */
+}
+
+ /* ショップ＿ページ */
+
+
+ .shop_peg_1{
+  /*border: 5px solid #18d037;*/
+  text-align:center;   /* h2 やテキストを中央寄せ */
+  font-size: 25px;
+  margin-bottom: 0px;
+  padding-top: 30px;
+  font-weight: 600;
+  margin-bottom: 55px;
+ }
+
+ .shop_peg_huremu{
+  margin-bottom: 100px;
+ }
+
+ .shop_about_2{
+  /*border: 5px solid #9e0c0c;*/
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 40px;
+ }
+
+ .shop_bun{
+  /*border: 5px solid #0c8f9e;*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 260px;
+ }
+
+ .tennai{
+  /*border: 5px solid #299e0c;*/
+  margin-right: 40px;
+ }
+
+ .shop_about_3{
+  /*border: 5px solid #0c819e;*/
+  display: flex;
+  font-size: 16px;
+  font-weight: 600;
+  
+}
+
+.shop_about_4{
+  /*border: 5px solid #9e0c31;*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  
+}
+
+.manekin{
+  /*border: 5px solid #9e0c75;*/
+  margin-right: 40px;
+}
+
+.shop_about_5{
+  /*border: 5px solid #1d9e0c;*/
+  
+  display: flex;
+  align-items: center;
+}
+
+.shop_about_6{
+  /*border: 5px solid #9c9e0c;*/
+  
+  display: flex;
+  align-items: center;
+}
+
+.shop_bun_2{
+  font-size: 14px;
+}
+
+/* ニュース */
+
+ .news_peg_1{
+  /*border: 5px solid #18d037;*/
+  text-align:center;   /* h2 やテキストを中央寄せ */
+  font-size: 25px;
+  margin-bottom: 0px;
+  padding-top: 30px;
+  font-weight: 600;
+  margin-bottom: 55px;
+ }
+
+
+
+.news_peg_huremu{
+  /*border: 5px solid #2718d0;*/
+  width: 700px;
+  margin: auto;
+  margin-bottom: 100px;
+
+}
+
+.insuta{
+  /*border: 5px solid #d08618;*/
+  border-bottom: 1px solid #000;
+  margin-bottom: 75px;
+}
+
+.news_aikon1{
+ /* border: 5px solid #bb18d0;*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+  
+}
+
+.insuta_oomidasi{
+  /*border: 5px solid #18b1d0;*/
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.news_bun{
+ /* border: 5px solid #c1d018;*/
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.news_bun_2{
+   /*border: 5px solid #18d083;*/
+   font-size: 13px;
+   display: flex;
+   justify-content: flex-end;
+   align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.tiisaiaikon{
+  margin-right: 10px;
+}
+
+.kotira{
+  margin-right: 10px;
+}
+
+
+
+.popup_oomidasi_1{
+  /*border: 5px solid #18d04c;*/
+  font-size: 20px;
+ 
+}
+
+
+.popup_oomidasi_2{
+  /*border: 5px solid #18d04c;*/
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+
+
+ /*FAQ*/
+
+ .faq_peg_1{
+  /*border: 5px solid #18d037;*/
+  text-align:center;   /* h2 やテキストを中央寄せ */
+  font-size: 25px;
+  margin-bottom: 0px;
+  padding-top: 30px;
+  font-weight: 600;
+  margin-bottom: 55px;
+ }
+
+  .faq_peg_huremu{
+  /*border: 5px solid #d07a18;*/
+  margin: auto;
+  width: 1000px;
+  margin-bottom: 100px;
+ }
+
+ .faq_peg_huremu h4{
+  /*border: 5px solid #18d037;*/
+  font-size: 16px;
+  font-weight: 600;
+  list-style-type: none;
+ }
+
+.faq_huremu{
+  /*border: 5px solid #a8d018;*/
+  margin-bottom: 10px;
+}
+
+.faq_bun{
+  font-size: 16px;
+}
+
+.faq_nakamidasi{
+  /*border: 5px solid #d018bb;*/
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #666666;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 10px;
+
+}
+
+.faq_box{
+  /*border: 5px solid #d018bb;*/
+  display: flex;
+}
+
+
+
+ /* プライバシーポリシー */
+
+ .privacy_peg_1{
+  /*border: 5px solid #18d037;*/
+  text-align:center;   /* h2 やテキストを中央寄せ */
+  font-size: 25px;
+  margin-bottom: 0px;
+  padding-top: 30px;
+  font-weight: 600;
+  margin-bottom: 35px;
+ }
+
+ .privacy_peg_huremu{
+  /*border: 5px solid #d07a18;*/
+  margin: auto;
+  width: 1000px;
+  margin-bottom: 100px;
+ }
+
+.privacy_peg_huremu_2{
+  /*border: 5px solid #18d037;*/
+ }
+
+ h5{
+  /*border: 5px solid #1830d0;*/
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 20px;
+ }
+
+ .seiteibi{
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 13px;
+ }
+
+ .otoiawasesaki_{
+  /*border: 5px solid #aed018;*/
+  font-size: 16px;
+  width: 300px;
+ 
+ }
+
+
